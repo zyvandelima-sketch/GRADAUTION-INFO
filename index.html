@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LSSTI 4th Year Graduation Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9a227;
+      --gold-light: #e8d48b;
+      --gold-dark: #8a7019;
+      --bg: #0b0b0f;
+      --card: #14141a;
+      --text: #f5f0e6;
+      --muted: #b8b0a0;
+      --border: rgba(201, 162, 39, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      background-image: 
+        radial-gradient(ellipse at top, rgba(201, 162, 39, 0.08) 0%, transparent 55%),
+        radial-gradient(ellipse at bottom, rgba(201, 162, 39, 0.05) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .laurel {
+      font-size: 28px;
+      color: var(--gold);
+      letter-spacing: 12px;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .school-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 24px auto;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 40px 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .form-group {
+      margin-bottom: 26px;
+    }
+
+    label {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(201, 162, 39, 0.25);
+      border-radius: 3px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      transition: all 0.25s ease;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+      background: rgba(201, 162, 39, 0.06);
+      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #6b6558;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Submit Button */
+    .btn-submit {
+      width: 100%;
+      margin-top: 12px;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border: none;
+      border-radius: 3px;
+      color: #0b0b0f;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(201, 162, 39, 0.35);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Success Message */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .success-icon {
+      font-size: 48px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .success-message h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .success-message p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #5a554c;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    footer span {
+      color: var(--gold-dark);
+    }
+
+    /* Loading spinner */
+    .spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(11, 11, 15, 0.3);
+      border-top-color: #0b0b0f;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 520px) {
+      .form-card {
+        padding: 28px 20px;
+      }
+      .container {
+        padding: 30px 16px 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="laurel">❧  ❧</div>
+      <div class="school-name">Lanao School of Science and Technology, Inc.</div>
+      <h1>4th Year Graduation Form</h1>
+      <p class="subtitle">Student Information Submission</p>
+      <div class="divider"></div>
+    </header>
+
+    <div class="form-card" id="formCard">
+      <form id="graduationForm">
+        <div class="form-group">
+          <label for="studentName">Name of Student</label>
+          <input type="text" id="studentName" name="studentName" placeholder="Enter full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fatherName">Name of Father</label>
+          <input type="text" id="fatherName" name="fatherName" placeholder="Enter father's full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="motherName">Name of Mother</label>
+          <input type="text" id="motherName" name="motherName" placeholder="Enter mother's full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input type="text" id="address" name="address" placeholder="Complete address" required>
+        </div>
+
+        <div class="form-group">
+          <label for="course">Course</label>
+          <input type="text" id="course" name="course" placeholder="e.g. BS Criminology, BS Nursing..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="motto">Motto in Life</label>
+          <textarea id="motto" name="motto" placeholder="Write your personal motto or philosophy in life..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span id="btnText">Submit Information</span>
+          <div class="spinner" id="spinner"></div>
+        </button>
+      </form>
+
+      <div class="success-message" id="successMessage">
+        <div class="success-icon">✦</div>
+        <h2>Thank You</h2>
+        <p>Your information has been successfully submitted. Congratulations on your upcoming graduation.</p>
+      </div>
+    </div>
+
+    <footer>
+      <p>LSSTI <span>•</span> Class of 4th Year <span>•</span> Graduation 2026</p>
+    </footer>
+  </div>
+
+  <script>
+    // ============================================================
+    // IMPORTANT: Replace the URL below with your Google Apps Script Web App URL
+    // ============================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiUwMklsiX3n_-d0qz6anbDpA0wQSQc46nOc0KEMWG4fssvFwwolHyAOOJKjoNaJXj/exec";
+
+    const form = document.getElementById('graduationForm');
+    const formCard = document.getElementById('formCard');
+    const successMessage = document.getElementById('successMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const spinner = document.getElementById('spinner');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Show loading state
+      submitBtn.disabled = true;
+      btnText.style.display = 'none';
+      spinner.style.display = 'block';
+
+      const formData = {
+        studentName: document.getElementById('studentName').value.trim(),
+        fatherName: document.getElementById('fatherName').value.trim(),
+        motherName: document.getElementById('motherName').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        course: document.getElementById('course').value.trim(),
+        motto: document.getElementById('motto').value.trim(),
+        timestamp: new Date().toLocaleString('en-PH', { timeZone: 'Asia/Manila' })
+      };
+
+      try {
+        // If SCRIPT_URL is still the placeholder, just show success for demo
+        if (SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+          // Demo mode – remove this if block once you add your real URL
+          await new Promise(r => setTimeout(r, 1200));
+          showSuccess();
+          return;
+        }
+
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors', // Required for Google Apps Script
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+
+        // With no-cors we can't read the response, so we assume success
+        showSuccess();
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Something went wrong. Please try again or contact the administrator.');
+        resetButton();
+      }
+    });
+
+    function showSuccess() {
+      form.style.display = 'none';
+      successMessage.classList.add('show');
+    }
+
+    function resetButton() {
+      submitBtn.disabled = false;
+      btnText.style.display = 'inline';
+      spinner.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
