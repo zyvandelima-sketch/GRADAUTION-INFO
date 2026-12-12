@@ -312,7 +312,7 @@
       <div class="success-message" id="successMessage">
         <div class="success-icon">✦</div>
         <h2>Thank You</h2>
-        <p>Your information has been successfully submitted. Congratulations on your upcoming graduation.</p>
+        <p>Your submission request has been sent. Please check with the school office if your information does not appear in the graduation records.</p>
       </div>
     </div>
 
@@ -365,7 +365,9 @@
           method: 'POST',
           mode: 'no-cors', // Required for Google Apps Script
           headers: {
-            'Content-Type': 'application/json',
+            // text/plain is permitted for a no-cors request.
+            // The body is still JSON, so Apps Script can parse it with JSON.parse().
+            'Content-Type': 'text/plain;charset=utf-8',
           },
           body: JSON.stringify(formData)
         });
